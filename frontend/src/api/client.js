@@ -4,6 +4,7 @@ export const api = axios.create({
   baseURL: '/api',
 });
 
+
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) {
@@ -17,5 +18,5 @@ export function getErrorMessage(err) {
   if (data?.details?.length) {
     return data.details.map((d) => `${d.field}: ${d.message}`).join(' | ');
   }
-  return data?.message || 'Something went wrong. Please try again.';
+  return data?.message || 'Something went wrong . Please try again.';
 }
